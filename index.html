@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" href="data:," />
+    <title>Retour autorisation Instagram</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f4f2f7;
+        --card: #ffffff;
+        --ink: #211a2e;
+        --muted: #5d556e;
+        --line: #ddd6e8;
+        --field: #faf8fc;
+        --accent: #b02a6b;
+        --accent-ink: #ffffff;
+        --accent-hover: #98235c;
+        --ok-bg: #e7f6ec;
+        --ok-ink: #17663a;
+        --warn-bg: #fdf0e3;
+        --warn-ink: #8a4b12;
+        --ready-bg: #ece7f7;
+        --ready-ink: #4b3a7a;
+        --focus: #7c4dff;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #16121f;
+          --card: #221b31;
+          --ink: #f2eef8;
+          --muted: #b6abc9;
+          --line: #3a3050;
+          --field: #1a1428;
+          --accent: #e0528f;
+          --accent-ink: #ffffff;
+          --accent-hover: #eb6ba3;
+          --ok-bg: #173324;
+          --ok-ink: #8fe3ae;
+          --warn-bg: #3a2712;
+          --warn-ink: #f5c48a;
+          --ready-bg: #2d2450;
+          --ready-ink: #c9bcf5;
+          --focus: #b39dff;
+        }
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100svh;
+        display: grid;
+        place-items: center;
+        padding: 24px 16px;
+        padding-bottom: calc(24px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        background: var(--bg);
+        color: var(--ink);
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        line-height: 1.55;
+      }
+      main {
+        width: 100%;
+        max-width: 560px;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 32px 28px 28px;
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 5px 12px;
+        border-radius: 999px;
+        font-size: 0.85rem;
+        font-weight: 650;
+        background: var(--ready-bg);
+        color: var(--ready-ink);
+      }
+      .badge.ok { background: var(--ok-bg); color: var(--ok-ink); }
+      .badge.warn { background: var(--warn-bg); color: var(--warn-ink); }
+      .badge svg { flex: none; }
+      h1 {
+        margin: 16px 0 8px;
+        font-size: clamp(1.45rem, 5vw, 1.8rem);
+        line-height: 1.25;
+        letter-spacing: -0.01em;
+      }
+      .intro { margin: 0 0 24px; color: var(--muted); }
+      label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 650;
+        font-size: 0.95rem;
+      }
+      textarea {
+        width: 100%;
+        min-height: 92px;
+        resize: vertical;
+        padding: 14px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--field);
+        color: var(--ink);
+        font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+        font-size: 0.85rem;
+        line-height: 1.5;
+        word-break: break-all;
+      }
+      textarea:focus-visible, button:focus-visible {
+        outline: 3px solid var(--focus);
+        outline-offset: 2px;
+      }
+      button {
+        width: 100%;
+        min-height: 52px;
+        margin-top: 14px;
+        padding: 14px 20px;
+        border: 0;
+        border-radius: 12px;
+        background: var(--accent);
+        color: var(--accent-ink);
+        font: inherit;
+        font-weight: 700;
+        font-size: 1.02rem;
+        cursor: pointer;
+      }
+      button:hover { background: var(--accent-hover); }
+      button:active { transform: translateY(1px); }
+      .status {
+        min-height: 1.55em;
+        margin: 12px 0 0;
+        text-align: center;
+        font-weight: 650;
+        color: var(--ok-ink);
+      }
+      .status.error { color: var(--warn-ink); font-weight: 550; }
+      ol {
+        margin: 22px 0 0;
+        padding: 20px 0 0 1.35em;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+      }
+      ol li { margin: 6px 0; padding-left: 4px; }
+      ol strong { color: var(--ink); }
+      .note {
+        margin: 18px 0 0;
+        font-size: 0.9rem;
+        color: var(--muted);
+      }
+      @media (max-width: 480px) {
+        body { padding: 14px 10px; padding-bottom: calc(14px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+        main { padding: 24px 18px 22px; border-radius: 16px; }
+        textarea { min-height: 116px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        button:active { transform: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <span class="badge" id="badge">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2.4"/>
+          <path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span id="badge-text">Page prête</span>
+      </span>
+
+      <h1 id="title">Page de retour prête</h1>
+      <p class="intro" id="intro">
+        Enregistrez cette adresse dans Meta, dans le champ
+        <strong>Redirect URL</strong>. Après l'autorisation Instagram,
+        Meta reviendra sur cette page avec le code.
+      </p>
+
+      <label for="address" id="address-label">Adresse de base</label>
+      <textarea id="address" readonly rows="4" spellcheck="false" autocomplete="off"></textarea>
+
+      <button type="button" id="copy">Copier l'adresse complète</button>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+
+      <ol id="steps" hidden>
+        <li>Copiez l'adresse complète avec le bouton ci-dessus.</li>
+        <li>Ouvrez <strong>AutoProfil</strong>.</li>
+        <li>Collez-la dans le champ <strong>« URL de retour Unified complète »</strong>, puis validez.</li>
+      </ol>
+
+      <p class="note" id="note">
+        Le code reste dans votre navigateur : cette page ne l'envoie nulle part.
+        Ne partagez pas l'adresse complète, elle contient un code temporaire.
+      </p>
+    </main>
+
+    <script>
+      (function () {
+        var href = window.location.href;
+        var params = new URLSearchParams(window.location.search);
+        var hasCode = params.has("code") && params.get("code") !== "";
+        var hasError = params.has("error") || params.has("error_reason") || params.has("error_description");
+
+        var badge = document.getElementById("badge");
+        var badgeText = document.getElementById("badge-text");
+        var title = document.getElementById("title");
+        var intro = document.getElementById("intro");
+        var label = document.getElementById("address-label");
+        var field = document.getElementById("address");
+        var button = document.getElementById("copy");
+        var status = document.getElementById("status");
+        var steps = document.getElementById("steps");
+        var note = document.getElementById("note");
+
+        if (hasCode || hasError) {
+          // Adresse complète, exactement comme Meta l'a envoyée.
+          field.value = href;
+          label.textContent = "Adresse complète reçue de Meta";
+          steps.hidden = false;
+          if (hasCode) {
+            badge.className = "badge ok";
+            badgeText.textContent = "Autorisation reçue";
+            title.textContent = "Autorisation Instagram reçue";
+            intro.textContent = "Meta a renvoyé le code dans l'adresse ci-dessous. Copiez-la entièrement, sans rien changer.";
+          } else {
+            badge.className = "badge warn";
+            badgeText.textContent = "Autorisation non terminée";
+            title.textContent = "L'autorisation n'a pas abouti";
+            intro.textContent = "Meta a renvoyé une erreur dans l'adresse ci-dessous. Copiez-la entièrement et collez-la dans AutoProfil pour voir le détail.";
+          }
+        } else {
+          // Aucun code : on montre seulement l'adresse de base, sans paramètres.
+          field.value = href.split(/[?#]/)[0];
+          note.textContent = "Quand Meta reviendra ici avec le code, cette page affichera l'adresse complète à coller dans AutoProfil, dans le champ « URL de retour Unified complète ».";
+        }
+
+        field.addEventListener("focus", function () { field.select(); });
+        field.addEventListener("click", function () { field.select(); });
+
+        function copied() {
+          status.className = "status";
+          status.textContent = "Adresse copiée. Vous pouvez la coller dans AutoProfil.";
+          button.textContent = "Adresse copiée";
+          window.setTimeout(function () {
+            button.textContent = "Copier l'adresse complète";
+          }, 3000);
+        }
+
+        function copyFailed() {
+          field.focus();
+          field.select();
+          status.className = "status error";
+          status.textContent = "La copie automatique a échoué. L'adresse est sélectionnée : appuyez sur Ctrl + C pour la copier.";
+        }
+
+        button.addEventListener("click", function () {
+          var text = field.value;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(copied, function () {
+              // Repli : sélection + copie classique.
+              field.focus();
+              field.select();
+              var ok = false;
+              try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+              if (ok) { copied(); } else { copyFailed(); }
+            });
+          } else {
+            field.focus();
+            field.select();
+            var ok = false;
+            try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+            if (ok) { copied(); } else { copyFailed(); }
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>
